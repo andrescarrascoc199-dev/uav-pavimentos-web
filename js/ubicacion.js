@@ -1,0 +1,45 @@
+// Explicación animada: del píxel de una foto a la coordenada del GeoPackage.
+// Repite las fórmulas de src/10_export_segmented_gpkg.py.
+function ubicar(d){const W=4032,H=2268,rad=Math.PI/180,x=d.px[0]-W/2,y=H/2-d.px[1],g=d.alt*36/(24*W),r=x*g,u=y*g,c=d.yaw*rad,E=u*Math.sin(c)+r*Math.cos(c),N=u*Math.cos(c)-r*Math.sin(c),a=6378137,e2=6.69437999014e-3,f=d.cam[1]*rad,k=Math.sqrt(1-e2*Math.sin(f)**2),Rn=a/k,Rm=a*(1-e2)/k**3;return{x,y,g,r,u,E,N,Rn,Rm,lon:d.cam[0]+E/(Rn*Math.cos(f))/rad,lat:d.cam[1]+N/Rm/rad}}
+function montarUbicacion(verEnMapa){
+  const D=(window.DANOS||[]).filter(x=>x.mejes),s=$('#uS'),sel=$('#uF'),ol_=$('#uP');let d=D.find(x=>x.n===14)||D[0],c,p=0,meta=0,an=0,toca=false,tm=0;if(!d)return null;
+  sel.append(...D.map(x=>el('option',{value:x.n,texto:x.n+'. '+x.clase})));
+  const dif=D.map(x=>x.dif);$('#uMed').textContent=num(cuantil(dif,.5),2)+' m';$('#uMax').textContent=num(Math.max(...dif),2)+' m';
+  const e1=(a,b,v)=>{const t=lim((v-a)/(b-a),0,1);return t*t*(3-2*t)},mez=(a,b,t)=>a+(b-a)*t;
+  // Etiqueta con fondo que nunca sale del lienzo
+  const eti=(x,y,t,o=1,col='#fff')=>{const w=t.length*9.6+20;x=lim(x,6,994-w);y=lim(y,6,600);return el('g',{opacity:o},el('rect',{x,y,width:w,height:30,rx:5,fill:'#15181ae8'}),txt(x+w/2,y+21,t,{'text-anchor':'middle',fill:col,'font-size':18,'font-weight':700}))};
+  const fl=(a,b,col,o=1)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<2)return el('g');const u=[(b[0]-a[0])/L,(b[1]-a[1])/L],h=Math.min(13,L*.6),q=[b[0]-u[0]*h,b[1]-u[1]*h];return el('g',{opacity:o},el('path',{d:`M${a}L${q}`,stroke:col,'stroke-width':5}),el('polygon',{points:`${b} ${q[0]-u[1]*h*.6},${q[1]+u[0]*h*.6} ${q[0]+u[1]*h*.6},${q[1]-u[0]*h*.6}`,fill:col}))};
+  const im=el('image',{width:900,height:506.25,preserveAspectRatio:'none'});
+  function dibuja(){
+    const z=mez(50,44,e1(3,4,p)),C=[500,mez(300,312,e1(3,4,p))],gi=d.yaw*e1(2,3,p),rd=gi*Math.PI/180,m=(a,b)=>{const E=b*Math.sin(rd)+a*Math.cos(rd),N=b*Math.cos(rd)-a*Math.sin(rd);return[C[0]+E*z,C[1]-N*z]},en=(E,N)=>[C[0]+E*z,C[1]-N*z],pxm=q=>[(q[0]-2016)*c.g,(1134-q[1])*c.g],Q=m(c.r,c.u);s.replaceChildren();
+    const gg=e1(2.3,4,p),fo=1-.62*e1(3,4,p)-.2*e1(4,5,p);
+    if(gg>0){const g=el('g',{opacity:gg*.5,stroke:'#9fb0b8','stroke-width':1});for(let i=-12;i<=12;i++){g.append(el('path',{d:`M${en(i,-8)}L${en(i,8)}M${en(-12,i)}L${en(12,i)}`,'stroke-width':i===0?2.5:1}))}s.append(g)}
+    const k=z*18/900*(c.g*4032/18);im.setAttribute('transform',`translate(${C}) rotate(${gi}) scale(${k}) translate(-450 -253.125)`);im.setAttribute('opacity',fo);s.append(im);
+    // trazo corregido de la falla
+    if(d.zona)s.append(el('path',{d:'M'+d.zona.map(q=>m(...pxm(q))).join('L')+'Z',fill:'#00c8ff1f',stroke:'#00c8ff','stroke-width':2.5}));
+    d.ejes.forEach(t=>s.append(el('path',{d:'M'+t.map(q=>m(...pxm(q))).join('L'),fill:'none',stroke:'#ffd21f','stroke-width':d.zona?1.2:3,'stroke-linejoin':'round'})));
+    const o0=1-e1(.25,.7,p),o1=e1(.35,.9,p)*(1-e1(2.3,2.8,p)),o3=e1(2.5,3,p)*(1-e1(4.2,4.7,p));
+    const a0=m(...pxm([0,0])),ax=m(...pxm([d.px[0],0])),ay=m(...pxm([0,d.px[1]]));
+    if(o0>0)s.append(fl(a0,ax,'#f2b705',o0),fl(ax,Q,'#ff6b81',o0),el('circle',{cx:a0[0],cy:a0[1],r:8,fill:'#fff',opacity:o0}),eti((a0[0]+ax[0])/2-60,a0[1]-40,`x = ${num(d.px[0],0)} px`,o0,'#ffd95c'),eti(Q[0]+16,(ax[1]+Q[1])/2-15,`y = ${num(d.px[1],0)} px`,o0,'#ff9aa9'));
+    const cm=m(0,0),pr=m(c.r,0);
+    if(o1>0){const t=p>1.5;s.append(el('path',{d:`M${m(-9,0)}L${m(9,0)}M${m(0,-5.06)}L${m(0,5.06)}`,stroke:'#fff','stroke-dasharray':'7 7','stroke-width':2,opacity:o1*.8}),fl(cm,pr,'#f2b705',o1),fl(pr,Q,'#ff6b81',o1),el('circle',{cx:cm[0],cy:cm[1],r:8,fill:'#fff',opacity:o1}),eti((cm[0]+pr[0])/2-70,cm[1]+(c.u>0?14:-44),t?`derecha = ${num(c.r,2)} m`:`Δx = ${num(c.x,0)} px`,o1,'#ffd95c'),eti(Q[0]+(c.r<0?-190:18),(pr[1]+Q[1])/2-15,t?`arriba = ${num(c.u,2)} m`:`Δy = ${num(c.y,0)} px`,o1,'#ff9aa9'))}
+    const o2=e1(1.4,2,p)*(1-e1(2.2,2.7,p));if(o2>0){const y=C[1]+5.06*z+16,a=C[0]-9*z*c.g*4032/18,b=C[0]+9*z*c.g*4032/18;s.append(el('path',{d:`M${a} ${y}H${b}M${a} ${y-8}v16M${b} ${y-8}v16`,stroke:'#fff','stroke-width':3,opacity:o2}),eti(C[0]-150,y+10,`${num(c.g*4032,1)} m de calzada en 4 032 px`,o2))}
+    if(o3>0){const e=en(c.E,0),o=o3;s.append(fl(en(0,0),e,'#f2b705',o),fl(e,en(c.E,c.N),'#ff6b81',o),fl(en(0,-5.6),en(0,5.6),'#fff',o*.75),eti(C[0]+10,C[1]-5.9*z,'Norte',o),eti((C[0]+e[0])/2-60,C[1]+(c.N>0?14:-44),`E = ${num(c.E,2)} m`,o,'#ffd95c'),eti(Q[0]+(c.E<0?-150:18),(C[1]+Q[1])/2-15,`N = ${num(c.N,2)} m`,o,'#ff9aa9'));
+      const i=o3*(1-e1(3.3,3.8,p));if(i>0){const x=880,y=150,q=Math.sin(d.yaw*10*Math.PI/180)*90,r=Math.cos(d.yaw*10*Math.PI/180)*90;s.append(el('g',{opacity:i},el('rect',{x:x-105,y:y-125,width:210,height:186,rx:6,fill:'#15181aee'}),el('path',{d:`M${x} ${y+25}v-100`,stroke:'#fff','stroke-width':4}),el('path',{d:`M${x} ${y+25}l${q} ${-r}`,stroke:'#f2b705','stroke-width':4}),txt(x-12,y-82,'Norte',{fill:'#fff','text-anchor':'end','font-size':16}),txt(x+q+6,y+18-r,'Foto',{fill:'#ffd95c','font-size':16}),txt(x,y+50,`giro ${num(d.yaw,1)}°, dibujado ×10`,{fill:'#fff','text-anchor':'middle','font-size':15.5})))}}
+    const o4=e1(3.4,4,p);if(o4>0)s.append(el('circle',{cx:C[0],cy:C[1],r:10,fill:'#4fb3ff',stroke:'#fff','stroke-width':3,opacity:o4}),eti(C[0]+(c.E<0?18:-330),C[1]+(c.N>0?50:-84),`GPS ${num(d.cam[1],6)}; ${num(d.cam[0],6)}`,o4*(1-e1(4.3,4.8,p)),'#9fd4ff'),eti(Q[0]-150,Q[1]+(c.N>0?-56:26),`${num(c.lat,6)}; ${num(c.lon,6)}`,o4*(1-e1(4.3,4.8,p))));
+    s.append(el('circle',{cx:Q[0],cy:Q[1],r:11,fill:'#ff4d67',stroke:'#fff','stroke-width':3.5}));
+    const o5=e1(4.3,5,p);if(o5>0){const F=[['tabla','fallas_segmentadas'],['geom',`POINT(${c.lon.toFixed(7)} ${c.lat.toFixed(7)})`],['srs_id','4326, WGS 84'],['tipo_falla',d.detector],['archivo',`…_${d.foto}_D.JPG`],['mask_path',`DJI_${d.foto}/${String(d.det).padStart(4,'0')}.png`]],x=mez(Q[0],240,o5),y=mez(Q[1],Q[1]>330?70:330,o5);s.append(el('g',{opacity:o5},el('path',{d:`M${Q}L${x+260} ${y+(Q[1]>330?222:0)}`,stroke:'#fff','stroke-width':2,'stroke-dasharray':'5 5'}),el('rect',{x,y,width:520,height:222,rx:6,fill:'#fff'}),el('rect',{x,y,width:520,height:36,rx:6,fill:'#6b1020'}),txt(x+16,y+25,'danos_T01.gpkg, registro '+d.n,{fill:'#fff','font-weight':800,'font-size':18}),...F.map((r,i)=>[txt(x+16,y+62+i*29,r[0],{fill:'#555c60','font-size':16.5}),txt(x+164,y+62+i*29,r[1],{fill:'#1d2022','font-size':16.5,'font-weight':700})]).flat()))}}
+  const PAS=()=>[['Leer el píxel',`El detector propone la falla. El centroide de su propuesta está en <em>x = ${num(d.px[0],1)}</em>, <em>y = ${num(d.px[1],1)}</em>, desde la esquina superior izquierda.`],
+   ['Medir desde el centro',`Δx = x − 4032/2 = <em>${num(c.x,1)} px</em><br>Δy = 2268/2 − y = <em>${num(c.y,1)} px</em>`],
+   ['Pasar a metros',`GSD = altura × 36 / (24 × 4032) = <em>${num(c.g*1000,3)} mm/px</em>, con altura de ${num(d.alt,1)} m.<br>Derecha = ${num(c.r,3)} m; arriba = ${num(c.u,3)} m.`],
+   ['Girar hacia el norte',`Con el giro de la cámara ψ = ${num(d.yaw,1)}°:<br>E = arriba × sen ψ + derecha × cos ψ = <em>${num(c.E,3)} m</em><br>N = arriba × cos ψ − derecha × sen ψ = <em>${num(c.N,3)} m</em>`],
+   ['Sumar el GPS del dron',`Latitud = lat. de la foto + N / R<sub>M</sub> = <em>${num(c.lat,7)}°</em><br>Longitud = lon. de la foto + E / (R<sub>N</sub> × cos φ) = <em>${num(c.lon,7)}°</em>`],
+   ['Guardar en el GeoPackage','El punto se escribe en EPSG:4326 junto con su clase, foto y máscara. QGIS lo abre como una capa.']];
+  function lista(){ol_.replaceChildren(...PAS().map(([t,h],i)=>{const x=el('div');x.innerHTML=h;if(i===5&&verEnMapa)x.append(el('button',{texto:'Ver en el mapa',style:'margin-top:10px',onclick:e=>{e.stopPropagation();verEnMapa(d.n)}}));const l=el('li',{tabindex:0,role:'button',class:i===meta?'ahora':i<meta?'hecho':null,onclick:()=>{alto();ir(i)}},el('b',{texto:t}),x);l.onkeydown=e=>{if(e.target===l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();alto();ir(i)}};return l}))}
+  function ir(i){meta=lim(i,0,5);[...ol_.children].forEach((l,j)=>l.className=j===meta?'ahora':j<meta?'hecho':'');const a=p,t0=performance.now(),D0=QUIETO?1:900+350*Math.abs(meta-a);cancelAnimationFrame(an);(function f(t){const u=lim((t-t0)/D0,0,1);p=a+(meta-a)*(u<.5?2*u*u:1-2*(1-u)**2);dibuja();if(u<1)an=requestAnimationFrame(f)})(t0)}
+  function alto(){toca=false;clearTimeout(tm);$('#uPlay').textContent='Reproducir'}
+  function sigue(){if(!toca)return;if(actual!=='geovisor'){alto();return}if(meta>=5){alto();return}ir(meta+1);tm=setTimeout(sigue,4200)}
+  $('#uPlay').onclick=()=>{if(toca){alto();return}toca=true;$('#uPlay').textContent='Pausar';if(meta>=5){p=0;ir(0);tm=setTimeout(sigue,2200)}else{sigue()}};
+  $('#uAnt').onclick=()=>{alto();ir(meta-1)};$('#uSig').onclick=()=>{alto();ir(meta+1)};
+  function elige(n,desde=0){d=D.find(x=>x.n===+n)||d;sel.value=d.n;c=ubicar(d);im.setAttribute('href','geovisor_capas/fotos/'+d.foto+'.webp');alto();p=meta=desde;lista();dibuja()}
+  sel.onchange=()=>elige(sel.value);elige(d.n);return{elige:n=>{elige(n);$('#uPlay').click()}}}

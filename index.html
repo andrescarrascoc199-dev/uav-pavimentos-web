@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prioridad de intervención en pavimentos UNI</title>
+<meta name="claude:search" content="Web explicativa de una tesina de ingeniería civil sobre prioridad de intervención en pavimentos. Reúne por pestañas el método, las ortofotos del levantamiento con dron, una escena 3D, el detector de daños, la medición de velocidad por homografía con videos y gráficos, un simulador del índice IPI con sensibilidad y un geovisor.">
+<meta name="description" content="Tesina: índice multicriterio para priorizar intervenciones en pavimentos del campus UNI mediante PCI, tránsito y función vial.">
+<link rel="icon" href="img/escudo_uni.webp">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="cab">
+  <a class="marca" href="#inicio"><img src="img/escudo_uni.webp" alt="Escudo de la Universidad Nacional de Ingeniería" width="33" height="42"><span>Prioridad vial<br>campus UNI</span></a>
+  <nav class="pest" aria-label="Secciones">
+    <a href="#inicio">Inicio</a><a href="#metodo">Método</a><a href="#levantamiento">Levantamiento</a><a href="#escena3d">Escena 3D</a><a href="#danos">Daños</a><a href="#velocidad">Velocidad</a><a href="#prioridad">Simulador IPI</a><a href="#geovisor">Geovisor</a><a href="#resultados">Resultados</a>
+  </nav>
+</header>
+<main id="contenido">
+
+<!-- ================= INICIO ================= -->
+<section id="v-inicio">
+  <div class="portada">
+    <div class="rej r75">
+      <div>
+        <h1 tabindex="-1">Qué pavimento del campus UNI conviene atender primero</h1>
+        <p class="sub">Un índice multicriterio que junta la condición del pavimento (PCI), el tránsito y la función de cada vía, con datos tomados desde un dron.</p>
+        <p class="autor"><b>Andres Jose Carrasco Curi</b>, tesina de bachiller en Ingeniería Civil<br>Asesora: Dra. Ana Victoria Torre Carrillo<br>Universidad Nacional de Ingeniería, Lima, 2026</p>
+      </div>
+      <div class="detalle" id="detalle" role="img" aria-label="Acercamiento de la ortofoto bajo el dron"><span id="detalleTxt">Huella de una foto a 11,9 m</span></div>
+    </div>
+    <div class="franja" id="franja"><div id="franjaIn"><img src="img/orto_T01.webp" width="7000" height="1265" alt="Ortofoto de revisión del tramo T01, de sur a norte">
+      <div class="huella" id="huella"><svg viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M-15-15 15 15M-15 15 15-15"/></g><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#fff"/><g fill="none" stroke="#f2b705" stroke-width="3"><path class="helice" d="M-25-18h14M-18-25v14"/><path class="helice" d="M11-18h14M18-25v14"/><path class="helice" d="M-25 18h14M-18 11v14"/><path class="helice" d="M11 18h14M18 11v14"/></g></svg></div>
+    </div></div>
+    <svg class="regla" id="regla" height="34" aria-hidden="true"></svg>
+    <div class="mando"><button class="sec" id="vuelo" style="color:#fff;border-color:#8b9296">Pausar vuelo</button><label for="posDron">Recorrer el tramo T01</label><input type="range" id="posDron" min="0" max="1000" value="300"><span id="posTxt"></span></div>
+  </div>
+  <div class="banda"><div class="rej r57" style="align-items:center">
+    <div class="pila"><h2>El peor PCI no siempre va primero</h2>
+      <p>En el ejemplo de cálculo, T02 tiene la peor condición (PCI 50). Al sumar tránsito y función vial, T03 pasa al primer lugar y T02 baja al tercero.</p>
+      <p>Ese orden se mantiene cuando cada peso sube o baja 20 %. Son valores de escenario: sirven para comprobar el índice y no califican las vías reales.</p>
+      <p><a class="boton" href="#prioridad">Probar el simulador</a></p></div>
+    <figure><svg id="pendiente" role="img" aria-label="Orden de los tres tramos según PCI y según IPI"></svg></figure>
+  </div></div>
+  <div class="banda conc"><div class="cabeza"><h2>Lo que se obtuvo en los ensayos</h2></div>
+    <div class="cifras">
+      <div><b>205</b><span>fotografías de T02 y T03 conservadas sin diferencias en su huella SHA-256</span></div>
+      <div><b>139 de 139</b><span>tomas verticales seleccionadas de T02 que se orientaron</span></div>
+      <div><b>32 millones</b><span>de puntos en la escena PRUEBA3D, con 229 de 249 fotos orientadas</span></div>
+      <div><b>0,165</b><span>mAP50 del detector de daños: propone zonas, pero exige revisión</span></div>
+      <div><b>8 pasos</b><span>con velocidad estimada, de 12,0 a 44,0 km/h, aún sin validación independiente</span></div>
+    </div></div>
+  <div class="banda"><div class="cabeza"><h2>Recorrido por la investigación</h2></div>
+    <div class="puertas">
+      <a href="#velocidad"><img src="img/poster_detecciones.webp" alt="" loading="lazy"><h3>Velocidad por homografía</h3><p>Mide distancias sobre un cuadro real, mira los dos videos y revisa la estadística de cada vehículo.</p></a>
+      <a href="#escena3d"><img src="img/e3_general.webp" alt="" loading="lazy"><h3>Escena 3D</h3><p>Gira el modelo texturizado de la calle de ensayo y ubica los puntos usados en la homografía.</p></a>
+      <a href="#levantamiento"><img src="img/area_2.webp" alt="" loading="lazy"><h3>Levantamiento</h3><p>Plan de vuelo, ortofotos con regla y pantallas de OrtoTramo.</p></a>
+      <a href="#danos"><img src="img/det_con.webp" alt="" loading="lazy"><h3>Detección de daños</h3><p>Compara la foto con las propuestas del detector y revisa dónde falla.</p></a>
+      <a href="#metodo"><img src="img/mascaras_sam.webp" alt="" loading="lazy"><h3>Método</h3><p>El flujo completo, con el estado de cada etapa.</p></a>
+    </div></div>
+</section>
+
+<!-- ================= MÉTODO ================= -->
+<section id="v-metodo" hidden>
+  <div class="banda intro"><h1 tabindex="-1">Tres entradas por tramo, una prioridad que se puede explicar</h1><p>Cada tramo necesita su condición, su tránsito y su función. El método define cómo obtenerlas, cómo comprobarlas y cómo combinarlas.</p></div>
+  <div class="banda osc"><div class="cabeza"><h2>Flujo de trabajo</h2><p>Elige una etapa para ver qué recibe, qué entrega y hasta dónde se ensayó. «Ejecutado» indica que la etapa se corrió con datos del proyecto; su validación se detalla en cada control.</p></div>
+    <div class="leyenda" id="leyFlujo" style="margin-bottom:16px"></div>
+    <div class="scroll"><svg id="flujo" viewBox="0 0 1200 470" role="group" aria-label="Diagrama del flujo de trabajo"></svg></div>
+    <div class="ficha" id="fichaNodo" aria-live="polite"></div></div>
+  <div class="banda"><div class="cabeza"><h2>De una foto a la decisión, con un caso real</h2><p>La fisura T02_fisura recorre la cadena de trazabilidad hasta el punto en que falta información de campo.</p></div>
+    <ol class="pasos">
+      <li><b>Foto</b>Ortofoto de T02 principal, 4,689 mm por píxel.</li>
+      <li><b>Píxel</b>Ventana de 512 × 512 desde la columna 734 y la fila 1175.</li>
+      <li><b>Coordenada</b>Este 276 990,59 y norte 8 670 280,75 m (EPSG:32718).</li>
+      <li><b>Daño</b>Grieta longitudinal candidata. Eje provisional de 0,619 m.</li>
+      <li class="falta"><b>Unidad PCI</b>Falta confirmar severidad y área de muestra en campo.</li>
+      <li class="falta"><b>Tramo</b>Falta agregar las unidades, el aforo y la función vial.</li>
+      <li class="falta"><b>IPI</b>Se calcula cuando las tres entradas estén medidas.</li>
+    </ol></div>
+  <div class="banda conc"><div class="rej r2"><div class="pila"><h2>Las ecuaciones que unen todo</h2>
+      <p style="font-size:22px;font-weight:700">IPI = w<sub>D</sub> × D + w<sub>T</sub> × T + w<sub>F</sub> × F</p>
+      <table><tbody><tr><td><b style="color:var(--D)">D</b></td><td>100 − PCI. Más alto significa peor pavimento.</td></tr><tr><td><b style="color:#946200">T</b></td><td>100 × mín(Q / Q<sub>ref</sub>, 1). Más alto significa más vehículos.</td></tr><tr><td><b style="color:var(--F)">F</b></td><td>100 × (S + C + A) / 12. Servicio, conectividad y falta de alternativas, de 0 a 4 cada uno.</td></tr><tr><td><b>w</b></td><td>Pesos del proceso analítico jerárquico (AHP). Suman 1 y se aceptan con CR de hasta 0,10.</td></tr></tbody></table></div>
+    <div class="pila"><h2>Por qué la velocidad va aparte</h2><p>Un vehículo puede frenar por un bache, pero también por un peatón, un giro o el tráfico. Por eso la respuesta operacional O queda como ampliación del índice y solo entraría con una referencia comparable.</p><p>El índice base usa PCI, tránsito y función vial. La velocidad responde otra pregunta: cómo circulan los vehículos sobre cada zona.</p><p><a href="#velocidad">Ver cómo se mide la velocidad</a></p></div></div></div>
+</section>
+
+<!-- ================= LEVANTAMIENTO ================= -->
+<section id="v-levantamiento" hidden>
+  <div class="banda intro"><h1 tabindex="-1">Del vuelo a la ortofoto de cada tramo</h1><p>Un Mini 4 Pro fotografió la calzada con tomas superpuestas. OrtoTramo las orientó y generó superficies para revisar el pavimento.</p></div>
+  <div class="banda" style="padding-top:0"><div class="rej r3">
+    <figure><img data-zoom src="img/area_1.webp" alt="Corredor interno del campus con el ámbito marcado en amarillo" loading="lazy"><figcaption>Corredor interno identificado en el levantamiento</figcaption></figure>
+    <figure><img data-zoom src="img/area_2.webp" alt="Acceso del campus entre edificios, marcado en amarillo" loading="lazy"><figcaption>Acceso y su continuidad dentro del campus</figcaption></figure>
+    <figure><img data-zoom src="img/area_3.webp" alt="Conexión curva junto a un estacionamiento, marcada en amarillo" loading="lazy"><figcaption>Conexión y acceso a estacionamiento</figcaption></figure></div></div>
+  <div class="banda conc"><div class="cabeza"><h2>Cuánto pavimento cabe en un píxel</h2><p>El tamaño de píxel en el terreno (GSD) crece con la altura. Mueve los controles para ver su efecto.</p></div>
+    <div class="rej r57"><div class="pila">
+      <div><label for="gH">Altura de vuelo: <output id="gHo"></output></label><input type="range" id="gH" min="5" max="60" step="0.1" value="11.9"></div>
+      <div><label for="gF">Superposición frontal: <output id="gFo"></output></label><input type="range" id="gF" min="50" max="90" step="1" value="75"></div>
+      <div><label for="gG">Ancho de la fisura buscada: <output id="gGo"></output></label><input type="range" id="gG" min="1" max="20" step="0.5" value="3"></div>
+      <table><tbody id="gT"></tbody></table><p class="nota">GSD = H × s / (f × N), con sensor de 9,65 mm, focal de 6,72 mm y 4 032 píxeles de ancho. El tamaño de píxel no equivale a exactitud.</p></div>
+      <div class="pila"><svg id="gS" role="img" aria-label="Esquema de la altura del dron y la huella de cada foto"></svg>
+      <figure><img data-zoom src="img/plan_vuelo.webp" alt="Pantalla de Dronelink con el plan de vuelo a 11,9 m, 75 % y 70 % de superposición" loading="lazy"><figcaption>Plan de vuelo en Dronelink: 11,9 m, superposición de 75 % y 70 %, 0,42 cm por píxel</figcaption></figure></div></div></div>
+  <div class="banda osc"><div class="cabeza"><h2>Ortofotos de los tres tramos</h2><p>Arrastra para moverte, usa la rueda para acercar y activa la regla para medir sobre la imagen.</p></div>
+    <div class="fila" id="ortoSel" style="margin-bottom:12px"></div>
+    <div class="visor" id="orto"><img alt=""><svg aria-hidden="true"></svg></div>
+    <div class="fila" style="margin-top:12px"><button class="sec" id="oMas" aria-label="Acercar">Acercar</button><button class="sec" id="oMenos" aria-label="Alejar">Alejar</button><button class="sec" id="oTodo">Ver todo</button><button class="sec" id="oRegla" aria-pressed="false">Regla</button><span id="oTxt" aria-live="polite"></span></div>
+    <div class="rej r2" style="margin-top:20px"><div id="ortoFicha" class="pila"></div><div><h3>Fotografías orientadas por bloque</h3><div id="gOrient" style="margin-top:12px"></div></div></div>
+    <p class="aviso" style="margin-top:20px">Estas superficies son de revisión. Conservan huecos, su escala no tiene control externo y las medidas de la regla son nominales.</p></div>
+  <div class="banda"><div class="rej r57" style="align-items:center"><div class="pila"><h2>OrtoTramo corrigió una curvatura de 5,19 m</h2><p>En el bloque de 34 cámaras de T01, el primer ajuste curvó el corredor. El ajuste conjunto de cámaras, puntos y calibración bajó la discrepancia de altura de 5,19 m a 0,26 m frente a la telemetría.</p><p class="nota">Es una comprobación interna. No certifica exactitud topográfica.</p><button class="sec" id="curvaBtn">Repetir la corrección</button></div><div><div class="leyenda"><span><i style="background:var(--D)"></i>Antes, rev2</span><span><i style="background:var(--F)"></i>Después, rev3</span></div><svg id="curva" role="img" aria-label="Altura de cada cámara antes y después de la corrección"></svg></div></div></div>
+  <div class="banda conc"><div class="cabeza"><h2>OrtoTramo por dentro</h2><p>La aplicación local coordina COLMAP para orientar cámaras y OpenMVS para densificar, y guarda cada etapa.</p></div>
+    <div class="galeria" id="galOT" tabindex="0" aria-label="Pantallas de OrtoTramo">
+      <figure><img data-zoom src="img/ot_nube.webp" alt="OrtoTramo con la nube dispersa y las cámaras" loading="lazy"><figcaption>Nube de puntos y cámaras del bloque corregido: 34 de 37 fotos</figcaption></figure>
+      <figure><img data-zoom src="img/ot_monitor.webp" alt="OrtoTramo con el monitor de memoria y procesador" loading="lazy"><figcaption>Monitor de memoria y procesador durante la densificación</figcaption></figure>
+      <figure><img data-zoom src="img/ot_ortofoto.webp" alt="OrtoTramo mostrando la ortofoto de revisión" loading="lazy"><figcaption>Ortofoto de revisión con más de 10 millones de puntos</figcaption></figure>
+      <figure><img data-zoom src="img/ot_correccion.webp" alt="Plan de corrección de OrtoTramo" loading="lazy"><figcaption>Diagnóstico y plan de corrección por levantamiento</figcaption></figure>
+      <figure><img data-zoom src="img/ot_fotos.webp" alt="Lista de fotografías sin orientar" loading="lazy"><figcaption>Revisión de las fotografías que no se orientaron</figcaption></figure></div>
+    <div class="fila" style="margin-top:8px"><button class="sec" data-mover="-1">Anterior</button><button class="sec" data-mover="1">Siguiente</button></div></div>
+</section>
+
+<!-- ================= ESCENA 3D ================= -->
+<section id="v-escena3d" hidden>
+  <div class="banda intro"><h1 tabindex="-1">Una calle reconstruida para poder medir el video</h1><p>PRUEBA3D combina fotos verticales e inclinadas de una calle de ensayo. La malla aporta las posiciones que luego fijan la homografía.</p></div>
+  <div class="banda osc"><div class="visor" id="tresd"><div class="carga" style="background-image:url(img/e3_general.webp)"><h2>Modelo 3D interactivo</h2><p>Versión liviana de la malla, con cerca de 300 mil caras. Descarga de 15 MB.</p><button id="tresdOn">Cargar el modelo</button></div></div>
+    <div class="fila" id="tresdMando" style="margin-top:12px"><button class="sec" data-vista="general">General</button><button class="sec" data-vista="cenital">Desde arriba</button><button class="sec" data-vista="calle">Nivel de calle</button><button class="sec" data-vista="dron">Desde el video</button><span style="width:12px"></span><button class="sec" data-modo="textura" aria-pressed="true">Textura</button><button class="sec" data-modo="solido" aria-pressed="false">Relieve</button><button class="sec" data-modo="malla" aria-pressed="false">Malla</button><button class="sec" id="tresdCtl" aria-pressed="false">Puntos de la homografía</button></div>
+    <p class="nota" style="margin-top:12px;max-width:none">Arrastra para girar, rueda o pellizca para acercar, clic derecho para desplazar. Los puntos azules son los 35 controles, la línea amarilla es la raya A–B y los puntos rojos son cuatro apoyos de rueda del vehículo V008.</p></div>
+  <div class="banda"><div class="cabeza"><h2>De 249 fotos a 745 179 caras</h2></div>
+    <div class="cifras"><div><b>249</b><span>fotografías: 20 casi horizontales, 83 verticales y 146 oblicuas</span></div><div><b>229</b><span>orientadas; quedaron fuera las 20 horizontales</span></div><div><b>239 906</b><span>puntos iniciales, con error medio de reproyección de 0,910 px</span></div><div><b>31 998 902</b><span>puntos en la nube densa</span></div><div><b>745 179</b><span>caras en la malla texturizada</span></div></div>
+    <div class="rej r2" style="margin-top:34px"><div><h3 style="margin-bottom:12px">Malla frente a fotografía</h3><div class="compara" data-compara><img src="img/e3_render.webp" alt="Malla vista desde la cámara reconstruida" loading="lazy"><div class="sobre"><img src="img/e3_foto.webp" alt="Fotografía original del mismo punto de vista" loading="lazy"></div><span class="i">Malla 3D</span><span class="d">Fotografía</span></div><p class="nota" style="margin-top:8px">La calzada se reconoce bien, con algunas ondulaciones. Los vehículos y las plantas se deforman porque no se vieron desde todos los lados.</p></div>
+      <div class="pila"><h3>Vista desde la calzada</h3><figure><img data-zoom src="img/e3_calle.webp" alt="Malla vista a nivel de calle" loading="lazy"></figure><p class="aviso">La caja mide unos 53,5 × 17,3 × 3,9 m con escala de GPS. Queda pendiente validar la orientación vertical, que presenta una discrepancia de 1,743 m. La calle es un ensayo aparte de los tramos UNI.</p></div></div></div>
+</section>
+
+<!-- ================= DAÑOS ================= -->
+<section id="v-danos" hidden>
+  <div class="banda intro"><h1 tabindex="-1">El detector propone y el ingeniero decide</h1><p>YOLO11n señala posibles daños en las fotos. Acierta más con grietas que con baches, así que cada propuesta y cada zona vacía se revisan.</p></div>
+  <div class="banda osc"><div class="cabeza"><h2>Qué marca sobre una foto de T02</h2><p>Desliza la línea para comparar la fotografía con las cajas propuestas.</p></div>
+    <div class="compara" data-compara><img src="img/det_sin.webp" alt="Fotografía de un cruce peatonal de T02 sin anotaciones"><div class="sobre"><img src="img/det_con.webp" alt="La misma foto con cajas del detector"></div><span class="i">Fotografía</span><span class="d">Propuestas</span></div>
+    <p class="nota" style="margin-top:10px;max-width:none">Varias cajas siguen la pintura cuarteada del cruce. Ese tipo de confusión obliga a revisar antes de metrar.</p></div>
+  <div class="banda"><div class="rej r75"><div><div class="cabeza"><h2>Las grietas se reconocen a medias; los baches, casi nada</h2></div><div class="fila" id="metSel" style="margin-bottom:14px"></div><div id="gMet"></div><p class="nota" style="margin-top:10px">Validación con 369 imágenes y 1 896 anotaciones de UAV-PDD2023. La línea marca el promedio de las seis clases.</p></div>
+    <div class="pila"><h3>Cómo leer las medidas</h3><table><tbody><tr><td><b>Precisión</b></td><td>De lo que propone, cuánto es correcto.</td></tr><tr><td><b>Sensibilidad</b></td><td>De los daños anotados, cuántos encuentra.</td></tr><tr><td><b>AP50</b></td><td>Resume ambas al variar el umbral, con solape mínimo de 0,50.</td></tr><tr><td><b>AP50–95</b></td><td>Exige una ubicación más ajustada.</td></tr></tbody></table>
+      <p class="aviso">Falta el ajuste fino con pavimentos locales. Estos resultados corresponden al modelo base.</p></div></div></div>
+  <div class="banda conc"><div class="rej r2"><div><div class="cabeza"><h2>Del recuadro a 0,619 m de fisura</h2><p>SAM2 delimita la región y de ella se obtiene un eje medible.</p></div>
+      <div class="fila" style="margin-bottom:12px"><button class="sec" data-capa="caja" aria-pressed="true">Caja YOLO</button><button class="sec" data-capa="overlay" aria-pressed="true">Máscara SAM2</button><button class="sec" data-capa="eje" aria-pressed="false">Eje</button></div>
+      <div class="visor" id="fisura" style="aspect-ratio:1"><img src="img/fisura_base.webp" alt="Recorte de 2,40 m de la ortofoto de T02 con una fisura" style="width:100%"><img data-c="overlay" src="img/fisura_overlay.webp" alt="" style="position:absolute;inset:0;width:100%"><img data-c="eje" src="img/fisura_eje.webp" alt="" style="position:absolute;inset:0;width:100%" hidden><svg data-c="caja" viewBox="0 0 512 512" style="position:absolute;inset:0;width:100%;height:100%"><rect x="243.7" y="185.8" width="24.8" height="141.2" fill="none" stroke="#f2b705" stroke-width="2.5"/></svg><svg viewBox="0 0 512 512" style="position:absolute;inset:0;width:100%;height:100%"><rect x="10" y="468" width="134" height="34" rx="3" fill="#15181ad9"/><path d="M24 493h106.6" stroke="#fff" stroke-width="3"/><text x="24" y="485" fill="#fff" font-size="14">0,5 m nominal</text></svg></div></div>
+    <div class="pila"><h3>T02_fisura</h3><table><tbody><tr><td>Clase propuesta</td><td class="n"><b>Grieta longitudinal</b></td></tr><tr><td>Confianza del detector</td><td class="n"><b>0,505</b></td></tr><tr><td>Máscara</td><td class="n"><b>697 px</b></td></tr><tr><td>Área de la máscara</td><td class="n"><b>0,0153 m²</b></td></tr><tr><td>Eje</td><td class="n"><b>0,619 m</b></td></tr><tr><td>Estado</td><td class="n"><b>En revisión</b></td></tr></tbody></table>
+      <h3 style="margin-top:26px">Del piloto de 37 fotos</h3><div id="embudo"></div><p class="nota">El filtro espacial separa los candidatos que caen fuera de la calzada.</p><figure><img data-zoom src="img/filtro_calzada.webp" alt="Máscara de calzada en verde y candidatos en azul" loading="lazy"></figure></div></div></div>
+  <div class="banda"><div class="rej r57" style="align-items:center"><figure><img data-zoom src="img/t03_hueco.webp" alt="Franja negra sin datos que cruza la ortofoto de T03" loading="lazy"><figcaption>Discontinuidad en la ortofoto de T03: la franja negra no tiene datos y no debe leerse como pavimento sano.</figcaption></figure>
+    <div class="pila"><h2>Cero detecciones no significa pavimento sano</h2><p>En el bloque de 14 fotos de T03, el detector no propuso nada en 32 recortes válidos. La revisión visual sí encontró daños.</p><p>En el bloque de 4 fotos tampoco hubo propuestas, pero por otra causa: ninguna de las 15 ventanas tenía cobertura suficiente para procesarse.</p><p>Por eso el inventario revisa también las zonas sin etiquetas. Un daño omitido mejoraría el PCI de forma artificial.</p>
+      <table><thead><tr><th>Fotos originales</th><th class="n">Propuestas</th></tr></thead><tbody><tr><td>T02</td><td class="n">171</td></tr><tr><td>T03</td><td class="n">129</td></tr></tbody></table><p class="nota">Son propuestas con repeticiones, no daños contados.</p></div></div></div>
+</section>
+
+<!-- ================= VELOCIDAD ================= -->
+<section id="v-velocidad" hidden>
+  <div class="banda intro"><h1 tabindex="-1">Ocho pasos medidos, de 12 a 44 km/h</h1><p>La homografía convierte los píxeles del video en metros sobre la calzada. Con la posición y el tiempo de cada cuadro se obtiene la velocidad media de cada vehículo.</p></div>
+  <div class="banda osc"><div class="cabeza"><h2>Mide sobre un cuadro real del video</h2><p>Mueve los puntos A y B. La misma matriz usada en el cálculo entrega la distancia en metros.</p></div>
+    <div class="rej r75"><div>
+      <div id="lab"><div class="esc"><img id="labF" src="img/cuadro_ref.webp" alt="Cuadro 9561 del video PRUEBA3D"><img id="labP" src="img/cuadro_ref.webp" alt=""><svg id="labS" viewBox="0 0 1280 720"></svg></div></div>
+      <div class="fila" style="margin-top:12px;flex-wrap:nowrap"><label for="labA" style="flex:none">Cámara</label><input type="range" id="labA" min="0" max="100" value="0" aria-label="Pasar de la vista de cámara a la vista en planta"><span style="flex:none;font-weight:600">Planta</span></div>
+      <div class="fila" style="margin-top:8px"><button class="sec" id="labVer">Ver en planta</button><button class="sec" id="labRaya">Volver a la raya A–B</button><button class="sec" id="labCtl" aria-pressed="false">35 controles</button></div></div>
+      <div class="pila"><dl class="lect"><dt>Distancia en la calzada</dt><dd class="gr" id="lM"></dd><dt>En la imagen</dt><dd id="lP"></dd><dt>Posición de A</dt><dd id="lA"></dd><dt>Posición de B</dt><dd id="lB"></dd></dl><p id="lAv" class="nota" aria-live="polite"></p>
+        <div><label for="lK">Longitud de la raya A–B medida en campo</label><div class="fila" style="margin-top:4px"><input type="number" id="lK" min="8" max="16" step="0.01" value="11.5" style="width:120px"> m</div><p class="nota" id="lKt" style="margin-top:6px"></p></div>
+        <div><label for="lV">Reproducir un vehículo</label><div class="fila" style="margin-top:4px"><select id="lV"></select><button id="lPlay">Reproducir</button></div><p id="lVt" style="margin-top:10px;font-variant-numeric:tabular-nums"></p></div></div></div></div>
+  <div class="banda"><div class="cabeza"><h2>Cómo se llega del píxel a la velocidad</h2><p>Explicación animada con el vehículo V008. Elige un paso para saltar a ese momento.</p></div>
+    <video id="vidH" controls preload="metadata" playsinline poster="img/poster_homografia.webp" src="videos/homografia_V008.mp4" style="width:100%;border-radius:6px;background:#15181a;aspect-ratio:16/9"></video>
+    <div class="osc" style="background:none"><div class="caps" id="capsH"></div></div>
+    <div class="rej r2" style="margin-top:28px"><div class="pila"><h3>Las cuentas de V008</h3><table><tbody><tr><td>Píxel del apoyo, ya estabilizado</td><td class="n"><b>(925,1; 368,4)</b></td></tr><tr><td>Plano, con H inversa</td><td class="n"><b>(3,86; −0,46)</b></td></tr><tr><td>Posición, por k = 11,50 / 12,198 = 0,9428</td><td class="n"><b>(3,64; −0,43) m</b></td></tr><tr><td>Ajuste de 9 lecturas en 0,80 s</td><td class="n"><b>8,48 m/s</b></td></tr><tr><td>Velocidad media</td><td class="n"><b>30,5 km/h</b></td></tr></tbody></table></div>
+      <div class="pila"><h3>Dos lecturas del mismo vehículo</h3><p>La primera prueba siguió a mano el apoyo de una rueda y dio 31,1 km/h. El proceso automático sigue el centro inferior de la caja y da 30,5 km/h.</p><p class="nota">Ambas comparten homografía y escala, por lo que su parecido no reemplaza una validación con radar o GNSS.</p></div></div></div>
+  <div class="banda osc"><div class="cabeza"><h2>Video completo con detecciones</h2><p>Son 5 min 26 s procesados con YOLO11n y ByteTrack. Elige un vehículo en la línea de tiempo para verlo pasar.</p></div>
+    <video id="vidD" controls preload="metadata" playsinline poster="img/poster_detecciones.webp" src="videos/detecciones_velocidades.mp4" style="width:100%;border-radius:6px;background:#15181a;aspect-ratio:16/9"></video>
+    <div class="gantt" id="gantt"></div><p class="nota" style="max-width:none">La marca blanca indica el tramo donde se midió. Los vehículos estacionados no reciben velocidad.</p></div>
+  <div class="banda"><div class="cabeza"><h2>La mediana de los motorizados fue 30,5 km/h</h2><p>Siete pasos motorizados y una bicicleta. Elige un vehículo para ver su ajuste.</p></div>
+    <div class="cifras" id="kpiV" style="margin-bottom:34px"></div>
+    <div class="rej r2"><div><h3>Velocidad media por paso</h3><div id="gVel" style="margin-top:10px"></div></div><div><h3 id="regT"></h3><svg id="gReg" style="margin-top:10px" role="img" aria-label="Posición del vehículo en el tiempo y recta ajustada"></svg><p class="nota" id="regN"></p></div></div>
+    <div class="rej r2" style="margin-top:36px"><div><h3>Distribución acumulada de los motorizados</h3><svg id="gEcdf" style="margin-top:10px" role="img" aria-label="Distribución acumulada de velocidades con V50 y V85"></svg></div><div class="pila"><h3>Qué permite decir la muestra</h3><p>Con siete vehículos, V85 cambia bastante si se añade uno más. Los valores describen esta grabación y no la velocidad habitual de la calle.</p><p id="tasaT"></p><p class="nota">El intervalo supone llegadas independientes (Poisson). La bicicleta se midió 108 px fuera de los controles, con mayor incertidumbre.</p></div></div>
+    <details style="margin-top:28px"><summary style="font-weight:700;cursor:pointer;min-height:44px">Ver la tabla completa</summary><div class="scroll"><table id="tabV"></table></div><p style="margin-top:12px"><a href="datos/velocidades_por_vehiculo.csv" download>Descargar el CSV original</a></p></details></div>
+  <div class="banda conc"><div class="cabeza"><h2>Siguiente fase: medir la respuesta ante un daño</h2><p>El protocolo compara la velocidad del mismo vehículo antes, sobre y después del deterioro. Este esquema es una simulación.</p></div>
+    <div class="rej r75"><svg id="abc" role="img" aria-label="Simulación de un vehículo que reduce su velocidad ante un daño"></svg><div class="pila"><div><label for="aA">Velocidad en A: <output id="aAo"></output></label><input type="range" id="aA" min="20" max="60" value="45"></div><div><label for="aB">Velocidad en B: <output id="aBo"></output></label><input type="range" id="aB" min="5" max="60" value="30"></div><div class="cifras"><div><b id="aD"></b><span>reducción ΔV = V<sub>A</sub> − V<sub>B</sub></span></div><div><b id="aR"></b><span>reducción relativa r = 1 − V<sub>B</sub>/V<sub>A</sub></span></div></div></div></div></div>
+  <div class="banda"><div class="rej r57" style="align-items:center"><figure><img data-zoom src="img/aforo_t01.webp" alt="Cuatro cuadros del aforo en T01 con un automóvil rojo cruzando la línea" loading="lazy"><figcaption>Aforo de prueba en el campus: un automóvil cruza la línea a los 9,34 s.</figcaption></figure><div class="pila"><h2>El aforo en T01 registró un cruce</h2><p>En 107,1 s el contador registró un automóvil. Equivale a 33,61 vehículos por hora en esa ventana, valor que usa el ejemplo del simulador.</p><p>Un solo vehículo más duplicaría la tasa. El protocolo pide siete días de 24 horas o un muestreo por franjas.</p></div></div></div>
+</section>
+
+<!-- ================= PRIORIDAD ================= -->
+<section id="v-prioridad" hidden>
+  <div class="banda intro"><h1 tabindex="-1">Simulador del índice de prioridad</h1><p id="ipiFrase" aria-live="polite"></p>
+    <div class="fila" style="margin-top:18px"><button id="ipiReset" class="sec">Ejemplo de tres tramos</button><button id="ipiInf" class="sec">Ejemplo del informe (60,20)</button></div></div>
+  <div class="banda conc"><div class="rej r57"><div><h2 style="margin-bottom:16px">Datos por tramo</h2><div class="tramos" id="ipiDatos"></div><div class="fila" style="margin-top:16px"><label for="qref">Q de referencia</label><input type="number" id="qref" min="0.001" step="any" style="width:130px"> veh/h</div><p class="nota" style="margin-top:12px">Valores de escenario. T01 usa un PCI parcial de ejemplo y la tasa de un cruce en 107 s; T02 y T03 son supuestos.</p></div>
+    <div><h2 style="margin-bottom:6px">Orden y aporte de cada criterio</h2><div class="leyenda" style="margin-bottom:18px"><span><i style="background:var(--D)"></i>Deterioro</span><span><i style="background:var(--T)"></i>Tránsito</span><span><i style="background:var(--F)"></i>Función</span></div><div id="ipiBar"></div><p class="nota" id="ipiPci"></p></div></div></div>
+  <div class="banda"><div class="rej r2"><div class="pila"><h2>Qué criterio pesa más</h2><p>Mueve cada control hacia el criterio que consideres más importante.</p><div id="ahp" class="pila"></div></div>
+    <div class="pila"><h3>Pesos resultantes</h3><div id="pesos"></div><p id="cr"></p></div></div></div>
+  <div class="banda osc"><div class="cabeza"><h2>Sensibilidad: con qué pesos cambia el primer lugar</h2><p>Cada punto del triángulo es una combinación de pesos. El círculo amarillo marca la actual.</p></div>
+    <div class="rej r2"><div><canvas id="tern" style="width:100%;display:block;touch-action:pan-y" role="img" aria-label="Triángulo de pesos coloreado según el tramo que queda primero"></canvas><p id="ternT" class="nota" style="margin-top:8px"></p></div><div class="pila"><div id="ternP"></div><h3>Variaciones de ±20 %</h3><div class="scroll"><table id="sens"></table></div></div></div></div>
+  <div class="banda"><div class="cabeza"><h2>Qué pasa si cambia un solo peso</h2><p>Los otros dos conservan su proporción. Los cruces indican dónde cambia el orden.</p></div><div class="fila" id="linSel" style="margin-bottom:12px"></div><svg id="gLin" role="img" aria-label="IPI de cada tramo según el peso del criterio elegido"></svg><p class="nota" id="linT" style="margin-top:8px"></p></div>
+  <div class="banda conc"><div class="cabeza"><h2>Calcular un PCI parcial</h2><p>Reproduce la corrección iterativa del ejemplo de T01. Los valores deducidos se leen de las curvas ASTM D6433 y se escriben a mano.</p></div>
+    <div class="rej r2"><div class="camp"><div style="max-width:220px;margin-bottom:12px"><label for="pArea">Área de la unidad (m²)</label><input type="number" id="pArea" min="0" step="any"></div><div class="scroll"><table><thead><tr><th>Daño y severidad</th><th>Cantidad</th><th class="n">Densidad</th><th>DV</th></tr></thead><tbody id="pDam"></tbody></table></div></div><div class="pila camp"><div id="pIt"></div><p id="pRes" style="font-size:22px;font-weight:700" aria-live="polite"></p><div class="fila"><button id="pUsar">Usar este PCI en T01</button><button class="sec" id="pReset">Restablecer</button></div></div></div>
+    <p class="aviso" style="margin-top:20px">Cubre tres combinaciones de daño y severidad. No interpola curvas ni reemplaza una inspección completa.</p></div>
+  <div class="banda"><div class="rej r2"><div class="pila"><h2>Puntuar la función vial</h2><p>La rúbrica suma servicio, conectividad y falta de alternativas, de 0 a 4 cada uno.</p><div id="rub" class="pila camp"></div></div><div class="pila"><h2>Llevarse el escenario</h2><p>El CSV trae una fila por tramo. El GeoJSON asigna el puntaje a los 246 puntos de evidencia para verlos en QGIS.</p><div class="fila"><button id="xCsv">Descargar CSV</button><button id="xGeo" class="sec">Descargar GeoJSON</button><button id="xCop" class="sec">Copiar tabla</button></div><p id="xT" class="nota" aria-live="polite"></p></div></div></div>
+</section>
+
+<!-- ================= GEOVISOR ================= -->
+<section id="v-geovisor" hidden>
+  <div class="banda intro"><h1 tabindex="-1">Cada daño, en su lugar del mapa</h1><p>Acércate a un tramo y elige un punto. En el tramo 1 se abre la foto con la falla trazada y su medida.</p></div>
+  <div class="banda" style="padding-top:0" id="geoBanda"><div id="geoCaja"></div><div class="fila" style="margin-top:12px" id="geoPie"></div></div>
+  <div class="banda osc" id="ubica"><div class="cabeza"><h2>Cómo un píxel se convierte en un punto del mapa</h2><p>Estos seis pasos ubican cada falla y producen el GeoPackage que abre QGIS. Los valores son los de la ficha elegida.</p></div>
+    <div class="fila" style="margin-bottom:14px"><label for="uF">Ficha</label><select id="uF"></select><button id="uPlay">Reproducir</button><button class="sec" id="uAnt">Anterior</button><button class="sec" id="uSig">Siguiente</button></div>
+    <div class="rej r75"><div class="visor" style="background:#1a1e20"><svg id="uS" viewBox="0 0 1000 640" role="img" aria-label="Animación del cálculo de la ubicación"></svg></div><ol class="pasosU" id="uP"></ol></div>
+    <div class="rej r2" style="margin-top:24px"><p>La fórmula supone calzada plana y cámara vertical. Al comparar cada punto con el mismo daño localizado en la ortofoto visible del mapa, la diferencia mediana de las 21 fichas vigentes es <b id="uMed"></b> y la mayor, <b id="uMax"></b>. Ambas posiciones dependen del GPS del dron, por lo que no prueban exactitud absoluta.</p><p>En el mapa, los puntos llevan el mismo ajuste a la imagen satelital que la ortofoto de T01: 0,4 m al oeste y 3,0 m al sur. El GeoPackage conserva la posición calculada con el GPS. <a href="datos/danos_T01.gpkg" download>Descargar el GeoPackage</a></p><p>El GeoPackage guarda la propuesta original del detector. Los trazos corregidos y el motivo de cada ficha están en archivos aparte. <a href="datos/trazos_T01.geojson" download>Descargar los trazos (GeoJSON)</a>. <a href="datos/registro_fichas_T01.csv" download>Descargar el registro de las 41 fichas (CSV)</a></p></div></div>
+</section>
+
+<!-- ================= RESULTADOS ================= -->
+<section id="v-resultados" hidden>
+  <div class="banda intro"><h1 tabindex="-1">El flujo funciona por etapas; falta medir en campo para cerrarlo</h1><p>Los ensayos muestran que las piezas se conectan y que los controles detectan sus fallas. La prioridad real del campus necesita PCI, aforo y función medidos.</p></div>
+  <div class="banda" style="padding-top:0"><h2 style="margin-bottom:8px">Hasta dónde llegó cada etapa</h2><p style="margin-bottom:18px">«Ejecutado» indica que la etapa se corrió con datos del proyecto. La columna «Qué falta» señala lo que todavía debe validarse.</p><div class="calidad" id="calidad"></div></div>
+  <div class="banda conc"><h2 style="margin-bottom:22px">Conclusiones</h2><ol class="concl">
+    <li>Fue posible relacionar fotografías, reconstrucción y revisión de daños conservando la procedencia de cada dato.</li>
+    <li>T02 orientó sus 139 tomas verticales. T03 se dividió en bloques separados y dejó una superficie discontinua.</li>
+    <li>PRUEBA3D reunió vistas verticales y oblicuas en una malla de 745 179 caras. Su escala de GPS todavía limita el uso métrico.</li>
+    <li>El detector sirve para una búsqueda asistida. Con mAP50 de 0,165, el inventario debe revisar también las zonas sin etiquetas.</li>
+    <li>El ensayo de video compensó el movimiento de la cámara y estimó la velocidad de ocho pasos. Falta compararla con una referencia independiente.</li>
+    <li>El índice separa el aporte de cada criterio. En el ejemplo, el primer lugar no cambia con variaciones de 20 % en los pesos.</li></ol>
+    <p class="aviso" style="margin-top:8px">El ensayo de velocidades es del 17 de diciembre de 2026 y es posterior al informe R02, que solo describía la revisión de estabilidad del video.</p></div>
+  <div class="banda"><div class="rej r2"><div class="pila"><h2>Qué sigue</h2><ol style="padding-left:22px" class="pila"><li>Comprobar la geometría con puntos y distancias independientes.</li><li>Completar el inventario de daños y calcular el PCI de cada unidad.</li><li>Aforar varios días y franjas en cada tramo.</li><li>Contrastar las velocidades con radar o GNSS.</li><li>Ajustar el detector con imágenes locales.</li><li>Reunir juicios de especialistas para los pesos AHP.</li></ol></div>
+    <div class="pila"><h2>Citar y descargar</h2><p id="cita">Carrasco Curi, A. J. (2026). <i>Formulación de un índice multicriterio para priorizar intervenciones en pavimentos del campus UNI mediante PCI, tránsito y función vial</i> [Tesina de bachiller, Universidad Nacional de Ingeniería].</p><div class="fila" id="docs"></div></div></div></div>
+  <div class="banda conc"><details><summary style="cursor:pointer"><h2 style="display:inline">Referencias</h2></summary><ul class="refs" style="margin-top:18px"><li>ASTM International. (2024). <em>Standard practice for roads and parking lots pavement condition index surveys (ASTM D6433-24).</em> https://doi.org/10.1520/D6433-24</li>
+<li>Aydin, M. M., &amp; Topal, A. (2016). Effect of road surface deformations on lateral lane utilization and longitudinal driving behaviours. <em>Transport, 31</em>(2), 192–201. https://doi.org/10.3846/16484142.2016.1193049</li>
+<li>Aydin, M. M., &amp; Topal, A. (2019). Effects of pavement surface deformations on traffic flow. <em>Transport, 34</em>(2), 204–214. https://doi.org/10.3846/transport.2019.8631</li>
+<li>Bell, D., Xiao, W., &amp; James, P. (2020). Accurate vehicle speed estimation from monocular camera footage. <em>ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, V-2-2020</em>, 419–426. https://doi.org/10.5194/isprs-annals-V-2-2020-419-2020</li>
+<li>Ben-Edigbe, J. (2005). <em>Influence of pavement distress on capacity loss and their implications for PCE</em> [Tesis doctoral, University of Strathclyde]. https://doi.org/10.48730/et59-yr36</li>
+<li>Cruz Toribio, J. O., &amp; Gutierrez Lazares, J. W. (2019). Evaluación superficial de vías urbanas empleando vehículo aéreo no tripulado (VANT). <em>Métodos y Materiales, 8</em>(1), 23–32. https://doi.org/10.15517/mym.v8i1.34113</li>
+<li>Federal Highway Administration. (2022). <em>Traffic monitoring guide.</em> https://www.fhwa.dot.gov/policyinformation/tmguide/tmg_2022/</li>
+<li>Fernández Llorca, D., Hernández Martínez, A., &amp; García Daza, I. (2021). Vision-based vehicle speed estimation: A survey. <em>IET Intelligent Transport Systems, 15</em>(8), 987–1005. https://doi.org/10.1049/itr2.12079</li>
+<li>GDAL. (s. f.). <em>Geotransform tutorial.</em> https://gdal.org/en/stable/tutorials/geotransforms_tut.html</li>
+<li>Harisch, N. (2025). <em>Monocular vehicle speed estimation on edge hardware with Hailo-8</em> [Tesis de grado, Technische Universität Wien]. https://www.cg.tuwien.ac.at/research/publications/2025/harisch-mvs/harisch-mvs-thesis.pdf</li>
+<li>Hashim, I. H., Badawy, R. M., &amp; Heneash, U. (2023). Impact of pavement defects on traffic operational performance. <em>Sustainability, 15</em>(10), artículo 8293. https://doi.org/10.3390/su15108293</li>
+<li><em>Hernández-Sampieri, R., &amp; Mendoza Torres, C. P. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill Education.</em></li>
+<li>Jimenez Pesantes, H. J. (2024). <em>Detección automática del estado de superficies de pavimento flexible en la ciudad de Piura utilizando aprendizaje profundo</em> [Tesis de maestría, Universidad Nacional de Ingeniería]. Repositorio Institucional UNI. https://repositorio.uni.edu.pe/handle/20.500.14076/28427</li>
+<li>Kuruvachalil, L., Karim, F., Masoud, A. R., Hasan, U., Ali, L., Sulaiman, F. B., Alosaimi, F., &amp; AlJassmi, H. (2025). Advancing pavement management: A comprehensive review of smart models for better decisions. <em>Transportation Research Interdisciplinary Perspectives, 34</em>, artículo 101711. https://doi.org/10.1016/j.trip.2025.101711</li>
+<li>Mamani Quenallata, F. W. (2023). Gestión de información de la condición de pavimentos empleando el SIG y VANT. <em>Ingeniería Investiga, 5</em>, artículo e789. https://doi.org/10.47796/ing.v5i0.789</li>
+<li>Ministerio de Transportes y Comunicaciones. (s. f.). <em>Nuevos límites de velocidad en zonas urbanas a nivel nacional.</em> https://www.gob.pe/26617-nuevos-limites-de-velocidad-en-zonas-urbanas-a-nivel-nacional</li>
+<li>Naseri, H., Aliakbari, A., Asl Javadian, M., Aliakbari, A., &amp; Waygood, E. O. D. (2024). A novel technique for multi-objective sustainable decisions for pavement maintenance and rehabilitation. <em>Case Studies in Construction Materials, 20</em>, artículo e03037. https://doi.org/10.1016/j.cscm.2024.e03037</li>
+<li>Nautiyal, A., &amp; Sharma, S. (2022). Methods and factors of prioritizing roads for maintenance: A review for sustainable flexible pavement maintenance program. <em>Innovative Infrastructure Solutions, 7</em>, artículo 190. https://doi.org/10.1007/s41062-022-00771-6</li>
+<li><em>OpenCV. (s. f.). Basic concepts of the homography explained with code. https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html</em></li>
+<li><em>OpenMVS. (s. f.). OpenMVS: Open multi-view stereo reconstruction library [Software]. GitHub. https://github.com/cdcseacave/openMVS</em></li>
+<li>Proyecto Especial de Infraestructura de Transporte Descentralizado. (2017). <em>Instructivo N.° 7-2017-MTC/21: Instructivo de gestión para la elaboración de los estudios de tráfico a nivel de preinversión y definitivo</em> [Resolución Directoral N.° 327-2017-MTC/21]. https://proviasdes.gob.pe/rescon/PVDES/resoluciones/RD-2017-00327-999.pdf</li>
+<li>Puchoc Espejo, B. D. (2025). <em>Machine learning en el procesamiento digital de imágenes RPA para la automatización de la identificación de fallas en el pavimento</em> [Tesis de pregrado, Universidad Nacional de Ingeniería]. Repositorio Institucional UNI. https://repositorio.uni.edu.pe/handle/20.500.14076/28694</li>
+<li>Ravi, N., Gabeur, V., Hu, Y.-T., Hu, R., Ryali, C., Ma, T., Khedr, H., Rädle, R., Rolland, C., Gustafson, L., Mintun, E., Pan, J., Alwala, K. V., Carion, N., Wu, C.-Y., Girshick, R., Dollár, P., &amp; Feichtenhofer, C. (2024). <em>SAM 2: Segment anything in images and videos</em> [Prepublicación]. arXiv. https://doi.org/10.48550/arXiv.2408.00714</li>
+<li>Rejani, V. U., Janani, L., Sunitha, V., &amp; Mathew, S. (2025). Integration of GIS and GPS as a decision support tool in a GAMS-based network-level pavement maintenance optimisation system. <em>Canadian Journal of Civil Engineering, 52</em>(6), 1161–1179. https://doi.org/10.1139/cjce-2024-0309</li>
+<li>Revaud, J., &amp; Humenberger, M. (2021). Robust automatic monocular vehicle speed estimation for traffic surveillance. En <em>Proceedings of the IEEE/CVF International Conference on Computer Vision.</em> https://doi.org/10.1109/ICCV48922.2021.00451</li>
+<li>Saaty, T. L. (2008). Decision making with the analytic hierarchy process. <em>International Journal of Services Sciences, 1</em>(1), 83–98. https://doi.org/10.1504/IJSSCI.2008.017590</li>
+<li>Schönberger, J. L., &amp; Frahm, J.-M. (2016). Structure-from-motion revisited. En <em>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition</em> (pp. 4104–4113). https://doi.org/10.1109/CVPR.2016.445</li>
+<li>Shahrukh, Singh, V., &amp; Maurya, A. K. (2026). Cost-effective pavement condition assessment: A smartphone-based approach for emerging smart cities. <em>Measurement, 261</em>, artículo 119787. https://doi.org/10.1016/j.measurement.2025.119787</li>
+<li>Sochor, J., Juránek, R., Špaňhel, J., Maršík, L., Široký, A., Herout, A., &amp; Zemčík, P. (2019). Comprehensive data set for automatic single camera visual speed measurement. <em>IEEE Transactions on Intelligent Transportation Systems, 20</em>(5), 1633–1643. https://doi.org/10.1109/TITS.2018.2825609</li>
+<li><em>Ultralytics. (s. f.-a). Ultralytics YOLO11 [Documentación de software]. https://docs.ultralytics.com/models/yolo11/</em></li>
+<li><em>Ultralytics. (s. f.-b). YOLO performance metrics. https://docs.ultralytics.com/guides/yolo-performance-metrics/</em></li>
+<li>Vuong, K., Tamburo, R., &amp; Narasimhan, S. G. (2024). Toward planet-wide traffic camera calibration. En <em>Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision.</em> https://openaccess.thecvf.com/content/WACV2024/papers/Vuong_Toward_Planet-Wide_Traffic_Camera_Calibration_WACV_2024_paper.pdf</li>
+<li>Yan, H., &amp; Zhang, J. (2023). <em>UAV-PDD2023: A benchmark dataset for pavement distress detection based on UAV imagery</em> (Version 4) [Conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.8429208</li>
+<li>Yang, C. H., Kim, J. G., &amp; Shin, S. P. (2021). Road hazard assessment using pothole and traffic data in South Korea. <em>Journal of Advanced Transportation, 2021</em>, artículo 5901203. https://doi.org/10.1155/2021/5901203</li>
+<li>Zayed, Y., Ashqar, H. I., &amp; Issa, A. (2026). A comparative analysis of PCI-only and multi-criteria priority index methods for pavement maintenance. <em>Discover Civil Engineering, 3</em>, artículo 52. https://doi.org/10.1007/s44290-026-00445-7</li>
+<li>Zhang, Y., Sun, P., Jiang, Y., Yu, D., Weng, F., Yuan, Z., Luo, P., Liu, W., &amp; Wang, X. (2022). ByteTrack: Multi-object tracking by associating every detection box. En <em>Computer Vision – ECCV 2022</em> (pp. 1–21). Springer. https://doi.org/10.1007/978-3-031-20047-2_1</li>
+</ul></details></div>
+</section>
+</main>
+<footer><p>Andres Jose Carrasco Curi. ORCID <a href="https://orcid.org/0009-0007-0252-1896">0009-0007-0252-1896</a>. Facultad de Ingeniería Civil, Universidad Nacional de Ingeniería, 2026.<br>Los resultados son preliminares y conservan las restricciones indicadas en cada sección.</p></footer>
+<div id="tip" role="status"></div>
+<dialog id="lupa"><img alt=""><div><span></span><button>Cerrar</button></div></dialog>
+<script src="config.js"></script><script src="datos/datos.js"></script><script src="js/base.js"></script><script src="js/ipi.js"></script><script src="js/inicio.js"></script><script src="js/metodo.js"></script><script src="js/levantamiento.js"></script><script src="js/escena3d.js"></script><script src="js/danos.js"></script><script src="js/velocidad.js"></script><script src="js/prioridad.js"></script><script src="geovisor_capas/danos.js"></script><script src="js/ubicacion.js"></script><script src="js/geovisor.js"></script><script src="js/resultados.js"></script><script src="js/arranque.js"></script>
+</body>
+</html>

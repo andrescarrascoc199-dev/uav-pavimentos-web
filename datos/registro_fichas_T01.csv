@@ -1,0 +1,42 @@
+﻿ficha;estado;se_cuenta;decision_revision;clase_detector;clase_usada;foto;ficha_principal;geometria;origen_geometria;longitud_m;area_m2;gsd_nominal_mm_px;ortofoto;transformacion;coincidencias;residuo_mediano_px;motivo
+1;aceptado;sí;Acepto interpretación visual;Grieta longitudinal;Grieta longitudinal;DJI_0704;;eje;Trazo nuevo sobre la foto original;0,78;;4,464;T02;ajuste local;49;0,88;La grieta sigue el límite entre dos carpetas. Trazada por separado en las fotos 0704 y 0705, mide lo mismo: 0,78 m.
+2;aceptado;sí;Acepto interpretación visual;Grieta piel de cocodrilo;Grieta piel de cocodrilo;DJI_0704;;eje y contorno;Trazo nuevo sobre la foto original;;1,356;4,464;T02;ajuste local;53;1,46;La red se sigue en toda la franja blanca. Fuera de la pintura el contraste no permite delimitarla, así que el daño puede ser mayor.
+3;repetido;no;Acepto interpretación visual;Grieta piel de cocodrilo;;DJI_0704;2;;;;;4,464;;;;;Muestra el mismo daño que la ficha 2. No se cuenta otra vez.
+4;pendiente;no;Pendiente;Grieta longitudinal;Posible reparación;DJI_0704;;contorno;Trazo nuevo sobre la foto original;;0,232;4,464;T02;ajuste local;348;0,95;Cambio de material junto al sardinel. Falta comprobar en campo si es una reparación.
+5;repetido;no;Pendiente;Grieta oblicua;;DJI_0704;14;;;;;4,464;;;;;Muestra el mismo daño que la ficha 14. No se cuenta otra vez.
+6;repetido;no;Pendiente;Grieta longitudinal;;DJI_0704;14;;;;;4,464;;;;;Muestra el mismo daño que la ficha 14. No se cuenta otra vez.
+7;repetido;no;Pendiente;Grieta piel de cocodrilo;;DJI_0704;2;;;;;4,464;;;;;Muestra el mismo daño que la ficha 2. No se cuenta otra vez.
+8;descartado;no;Rechazo interpretación visual;Grieta piel de cocodrilo;;DJI_0704;;;;;;4,464;;;;;El revisor no reconoce piel de cocodrilo en la zona propuesta.
+9;pendiente;no;Requiere campo;Grieta piel de cocodrilo;Grieta longitudinal;DJI_0704;;eje;Trazo nuevo sobre la foto original;0,37;;4,464;T02;homografía de la foto;123;1,7;El revisor la reclasificó de piel de cocodrilo a grieta longitudinal. El desgaste de la pintura oculta su continuación.
+10;aceptado;sí;Acepto interpretación visual;Grieta piel de cocodrilo;Grieta piel de cocodrilo;DJI_0704;;eje y contorno;Trazo nuevo sobre la foto original;;0,319;4,464;T02;ajuste local;57;0,88;Zona con red de fisuras visible sobre la pintura. Fuera de ella no se puede delimitar.
+11;repetido;no;Pendiente;Grieta piel de cocodrilo;;DJI_0704;2;;;;;4,464;;;;;Muestra el mismo daño que la ficha 2. No se cuenta otra vez.
+12;pendiente;no;Pendiente;Grieta longitudinal;Grieta longitudinal;DJI_0704;;eje;Trazo nuevo sobre la foto original;0,43;;4,464;T02;ajuste local;25;0,98;Tramo corto sobre la misma franja pintada que la ficha 9.
+13;descartado;no;Rechazo interpretación visual;Grieta transversal;;DJI_0704;;;;;;4,464;;;;;Es el borde de una reparación o junta por instalaciones.
+14;pendiente;no;Pendiente;Grieta oblicua;Grieta oblicua;DJI_0704;;eje;Trazo del autor en el editor de fallas;4,71;;4,464;T02;homografía de la foto;123;1,7;Seis trazos del autor. El hueco vecino no está incluido porque es otro daño.
+15;repetido;no;Rechazo interpretación visual;Grieta piel de cocodrilo;;DJI_0705;2;;;;;4,427;;;;;Muestra el mismo daño que la ficha 2. No se cuenta otra vez.
+16;repetido;no;Acepto interpretación visual;Grieta longitudinal;;DJI_0705;1;;;;;4,427;;;;;Muestra el mismo daño que la ficha 1. No se cuenta otra vez.
+17;repetido;no;Pendiente;Grieta piel de cocodrilo;;DJI_0705;2;;;;;4,427;;;;;Muestra el mismo daño que la ficha 2. No se cuenta otra vez.
+18;descartado;no;Rechazo interpretación visual;Grieta transversal;;DJI_0705;;;;;;4,427;;;;;Es el borde de una reparación o junta por instalaciones.
+19;pendiente;no;Pendiente;Grieta longitudinal;Grieta longitudinal;DJI_0706;;eje;Trazo nuevo sobre la foto original;0,7;;4,427;T01;ajuste local;918;0,79;La grieta bordea una reparación de concreto. Falta confirmar si es fisura o junta.
+20;repetido;no;Pendiente;Grieta longitudinal;;DJI_0707;21;;;;;4,427;;;;;Muestra el mismo daño que la ficha 21. No se cuenta otra vez.
+21;pendiente;no;Rechazo interpretación visual;Grieta longitudinal;Grieta piel de cocodrilo;DJI_0707;;eje y contorno;Trazo del autor en el editor de fallas;;1,349;4,427;T01;ajuste local;3315;0,86;El revisor la reclasificó de grieta longitudinal a piel de cocodrilo. El contorno abarca solo la franja pintada donde la red es visible.
+22;repetido;no;Rechazo interpretación visual;Grieta longitudinal;;DJI_0708;21;;;;;4,427;;;;;Muestra el mismo daño que la ficha 21. No se cuenta otra vez.
+23;repetido;no;Pendiente;Grieta piel de cocodrilo;;DJI_0708;21;;;;;4,427;;;;;Muestra el mismo daño que la ficha 21. No se cuenta otra vez.
+24;aceptado;sí;Acepto interpretación visual;Grieta longitudinal;Grieta longitudinal;DJI_0708;;eje;Trazo nuevo sobre la foto original;2,33;;4,427;T01;ajuste local;4081;0,35;Incluye las ramas visibles sobre la misma franja pintada.
+25;descartado;no;Rechazo interpretación visual;Grieta transversal;;DJI_0708;;;;;;4,427;;;;;Es el borde de una reparación o junta por instalaciones.
+26;repetido;no;Pendiente;Grieta longitudinal;;DJI_0708;24;;;;;4,427;;;;;Muestra el mismo daño que la ficha 24. No se cuenta otra vez.
+27;repetido;no;Rechazo interpretación visual;Grieta longitudinal;;DJI_0709;21;;;;;4,427;;;;;Muestra el mismo daño que la ficha 21. No se cuenta otra vez.
+28;descartado;no;Rechazo interpretación visual;Reparación;;DJI_0710;;;;;;4,427;;;;;Es un vehículo.
+29;pendiente;no;Pendiente;Grieta longitudinal;Grieta longitudinal;DJI_0715;;eje;Trazo nuevo sobre la foto original;1,47;;4,427;T01;ajuste local;2435;1,11;Grieta principal. Las ramas laterales no están trazadas.
+30;aceptado;sí;Acepto interpretación visual;Grieta longitudinal;Grieta longitudinal;DJI_0715;;eje;Trazo nuevo sobre la foto original;1,52;;4,427;T01;ajuste local;2457;1,58;Grieta principal. Las ramas laterales no están trazadas.
+31;pendiente;no;Pendiente;Grieta longitudinal;Junta entre materiales;DJI_0716;;eje;Trazo nuevo sobre la foto original;;;4,427;T01;ajuste local;2514;0,68;El revisor indica que es el límite entre dos materiales. No se mide como grieta.
+32;pendiente;no;Pendiente;Grieta longitudinal;Grieta longitudinal;DJI_0718;;eje;Trazo nuevo sobre la foto original;2,46;;4,427;T01;ajuste local;3223;0,53;Coincide con el límite entre dos carpetas. El revisor la considera grieta probable.
+33;repetido;no;Rechazo interpretación visual;Grieta longitudinal;;DJI_0719;32;;;;;4,427;;;;;Muestra el mismo daño que la ficha 32. No se cuenta otra vez.
+34;pendiente;no;Rechazo interpretación visual;Grieta longitudinal;Hoyo o bache;DJI_0721;;contorno;Contorno de la revisión anterior;;0,076;4,427;T01;ajuste local;1363;0,61;El revisor la reclasificó de grieta longitudinal a hoyo. Profundidad y severidad sin medir.
+35;aceptado;sí;Acepto interpretación visual;Grieta longitudinal;Grieta longitudinal;DJI_0721;;eje;Eje de la revisión anterior;1,59;;4,427;T01;ajuste local;3007;0,32;Eje extendido junto al sardinel.
+36;aceptado;sí;Acepto interpretación visual;Grieta longitudinal;Grieta longitudinal;DJI_0721;;eje;Eje de la revisión anterior;1,99;;4,427;T01;ajuste local;2286;1,21;Coincide con un cambio de textura. Falta confirmar que sea fisura.
+37;pendiente;no;Pendiente;Grieta longitudinal;Grieta longitudinal;DJI_0722;;eje;Trazo nuevo sobre la foto original;0,89;;4,427;T01;ajuste local;4007;0,48;Dos ramas visibles que se unen.
+38;aceptado;sí;Acepto interpretación visual;Grieta longitudinal;Grieta longitudinal;DJI_0722;;eje;Eje de la revisión anterior;1,69;;4,427;T01;ajuste local;1742;0,77;Falta comprobar si coincide con el borde de una reparación.
+39;pendiente;no;Rechazo interpretación visual;Grieta longitudinal;Fisura ramificada;DJI_0722;;eje;Eje de la revisión anterior;1,46;;4,427;T01;ajuste local;2548;1,0;El revisor retiró la clase longitudinal. Se trazan dos ramas.
+40;repetido;no;Acepto interpretación visual;Grieta longitudinal;;DJI_0723;41;;;;;4,427;;;;;Muestra el mismo daño que la ficha 41. No se cuenta otra vez.
+41;aceptado;sí;Acepto interpretación visual;Grieta longitudinal;Grieta longitudinal;DJI_0723;;eje;Eje de la revisión anterior;1,52;;4,427;T01;ajuste local;1848;0,9;Incluye un ramal lateral y el detalle de la ficha 40.
